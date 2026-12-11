@@ -229,13 +229,14 @@ body.tv .hint{display:block}
 {
 // ---------- Settings ----------
 const SERVER = '__PROVIDER_SERVER__';   // filled in at build time from the PROVIDER_SERVER secret
-const USER_AGENT = 'Pitchside/1.0 (Android)';
+// Same browser identity as the Reborn app, which the gorilla server accepts.
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const TZ = 'Europe/London';
 const REFRESH_MS = 15 * 60 * 1000;
 const IS_TV_BOX = !!(window.Native && Native.isTv && Native.isTv());
 const MAX_CHANNELS = IS_TV_BOX ? 300 : 450;
 const DAYS = 7;          // days shown in the day picker
-const GROUPS_KEY = 'groups3';
+const GROUPS_KEY = 'groups4';   // fresh channel list after the server move
 const UPDATE_API = 'https://api.github.com/repos/DaveG27/pitchside-/releases/latest';
 
 // ---------- Native bridge (falls back to fetch when opened in a browser for testing) ----------
@@ -584,7 +585,7 @@ function explain(err) {
   if (err && (err.status === 512 || err.status === 403)) return 'The server refused the connection. Check your line is active, or try again on a different network.';
   if (err && err.status === 401) return 'Your username or password was rejected.';
   if (err && err.status === 0) return 'Couldn\'t reach the server. Check your internet connection.';
-  return 'The guide couldn\'t be loaded. Please try again shortly.';
+  return `The guide couldn't be loaded${err && err.status ? ` (code ${err.status}${err.message === 'Not JSON' ? ', not JSON' : ''})` : ''}. Please try again shortly.`;
 }
 
 function saveReminders() { if (!window.Native) localStorage.setItem('rem', JSON.stringify(reminders)); }
