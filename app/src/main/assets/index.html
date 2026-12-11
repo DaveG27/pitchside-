@@ -229,14 +229,13 @@ body.tv .hint{display:block}
 {
 // ---------- Settings ----------
 const SERVER = '__PROVIDER_SERVER__';   // filled in at build time from the PROVIDER_SERVER secret
-// Same browser identity as the Reborn app, which the gorilla server accepts.
-const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+const USER_AGENT = 'Pitchside/1.0 (Android)';
 const TZ = 'Europe/London';
 const REFRESH_MS = 15 * 60 * 1000;
 const IS_TV_BOX = !!(window.Native && Native.isTv && Native.isTv());
 const MAX_CHANNELS = IS_TV_BOX ? 300 : 450;
 const DAYS = 7;          // days shown in the day picker
-const GROUPS_KEY = 'groups4';   // fresh channel list after the server move
+const GROUPS_KEY = 'groups5';   // fresh channel list after moving back to comebackaround
 const UPDATE_API = 'https://api.github.com/repos/DaveG27/pitchside-/releases/latest';
 
 // ---------- Native bridge (falls back to fetch when opened in a browser for testing) ----------
